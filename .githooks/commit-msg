@@ -1,0 +1,42 @@
+#!/usr/bin/env sh
+MSG_FILE="$1"
+FIRST_LINE=$(head -n 1 "$MSG_FILE" | tr -d '\r')
+
+# Пропускаем merge-коммиты и откат
+case "$FIRST_LINE" in
+    Merge\ *|Revert\ *|Слияние\ *|Релиз\ *)
+        exit 0
+        ;;
+esac
+
+# Запрещённые пустые или бессмысленные сообщения
+LOWER_LINE=$(printf '%s' "$FIRST_LINE" | tr '[:upper:]' '[:lower:]')
+case "$LOWER_LINE" in
+    ""|fix|update|wip|123|правки|final|final2)
+        echo "ОШИБКА: недопустимое сообщение коммита: '$FIRST_LINE'"
+        exit 1
+        ;;
+esac
+
+# Длина первой строки <= 72 символов (UTF-8)
+LEN=$(php -r 'echo mb_strlen($argv[1], "UTF-8");' "$FIRST_LINE")
+if [ "$LEN" -gt 72 ]; then
+    echo "ОШИБКА: первая строка длиннее 72 символов ($LEN): '$FIRST_LINE'"
+    exit 1
+fi
+
+# Без точки в конце
+case "$FIRST_LINE" in
+    *.)
+        echo "ОШИБКА: описание коммита не должно заканчиваться точкой: '$FIRST_LINE'"
+        exit 1
+        ;;
+esac
+
+# Минимум 8 символов осмысленного текста
+if [ "$LEN" -lt 8 ]; then
+    echo "ОШИБКА: сообщение коммита слишком короткое: '$FIRST_LINE'"
+    exit 1
+fi
+
+exit 0
