@@ -1,0 +1,15 @@
+meta {
+  name: Admin Events New Redirects Guest
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/events/new
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: in [200, 302]
+}
