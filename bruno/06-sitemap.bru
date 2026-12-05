@@ -1,0 +1,15 @@
+meta {
+  name: Sitemap XML
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/sitemap.xml
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

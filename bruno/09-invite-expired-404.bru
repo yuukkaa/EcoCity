@@ -1,0 +1,15 @@
+meta {
+  name: Expired Invite Link 404
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/invite/TESTINVITE0000000000000000000000000000002
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}
