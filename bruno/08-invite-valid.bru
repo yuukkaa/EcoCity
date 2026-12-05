@@ -1,0 +1,15 @@
+meta {
+  name: Valid Invite Link
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/invite/TESTINVITE0000000000000000000000000000001
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}

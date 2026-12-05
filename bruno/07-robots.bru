@@ -1,0 +1,15 @@
+meta {
+  name: Robots TXT
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/robots.txt
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+}
